@@ -12,7 +12,7 @@ type Sent = false | "delivered" | "mail";
 
 /**
  * Project brief form. Submitting posts the brief to /api/lead (api/lead.js), which forwards
- * it to the team's Telegram. If that fails for any reason, the brief is composed as an email
+ * it to the team's Telegram and the Auvier CRM (as a new lead). If that fails for any reason, the brief is composed as an email
  * in the visitor's mail app instead, so no enquiry is lost.
  */
 export function Contact() {

@@ -1,10 +1,13 @@
 /**
  * POST /api/lead: delivers a website enquiry (project brief form or chat assistant) to the
- * owner's Telegram.
+ * owner's Telegram and to the Auvier CRM (where it becomes a new lead).
  *
  * Runs as a Vercel Function (Web-standard Request/Response). Environment variables, set on
  * the Vercel project for Production and Preview, never in this repo:
- *   TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_CHAT_ID
+ *   TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_CHAT_ID   → Telegram notification
+ *   CRM_INGEST_URL, CRM_INGEST_SECRET            → CRM lead (e.g. https://crm.auviergroups.com/api/ingest/enquiry)
+ * Each destination is optional; the enquiry counts as delivered if at least one of the
+ * configured destinations accepts it. Both are sent in parallel.
  *
  * Abuse controls: same-origin only, JSON only, 8 KB body limit, strict field limits, a hidden
  * honeypot field ("website") that bots fill in, and a minimum fill time. Messages are sent as
@@ -77,8 +80,19 @@ export async function POST(request) {
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_OWNER_CHAT_ID;
-  if (!token || !chatId) return json({ ok: false, error: "not configured" }, 503);
+  const crmUrl = process.env.CRM_INGEST_URL;
+  const crmSecret = process.env.CRM_INGEST_SECRET;
+  const deliveries = [];
+  if (token && chatId) deliveries.push(sendTelegram(token, chatId, lead, request));
+  if (crmUrl && crmSecret) deliveries.push(sendToCrm(crmUrl, crmSecret, body, lead, request));
+  if (deliveries.length === 0) return json({ ok: false, error: "not configured" }, 503);
 
+  const results = await Promise.all(deliveries);
+  if (!results.some(Boolean)) return json({ ok: false, error: "delivery failed" }, 502);
+  return json({ ok: true });
+}
+
+async function sendTelegram(token, chatId, lead, request) {
   const text = [
     `🟢 New lead: ${new URL(request.url).host}`,
     `Source: ${lead.source}`,
@@ -103,11 +117,39 @@ export async function POST(request) {
       body: JSON.stringify({ chat_id: chatId, text: text.slice(0, 4000), disable_web_page_preview: true }),
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok) return json({ ok: false, error: "delivery failed" }, 502);
+    return res.ok;
   } catch {
-    return json({ ok: false, error: "delivery failed" }, 502);
+    return false;
   }
-  return json({ ok: true });
+}
+
+/** Server-to-server call to the CRM. The secret never reaches the browser. */
+async function sendToCrm(url, secret, body, lead, request) {
+  const ip = (request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for") || "").split(",")[0].trim();
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${secret}` },
+      body: JSON.stringify({
+        source: SOURCES[body.source] ? body.source : "form",
+        name: lead.name,
+        business: lead.business,
+        email: lead.email,
+        phone: lead.phone,
+        contact: lead.contact,
+        needs: lead.needs,
+        timeline: lead.timeline,
+        message: lead.message,
+        page: lead.page,
+        elapsedMs: Number.isFinite(Number(body.elapsedMs)) ? Number(body.elapsedMs) : undefined,
+        ip,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
 }
 
 export function GET() {
