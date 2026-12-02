@@ -5,7 +5,7 @@ The website for **Auvier Groups** and its two companies:
 | Page | URL | What it is |
 | --- | --- | --- |
 | Auvier Groups | `/` | The parent company: introduces the group and both companies |
-| Auvier Technologies | `/technologies/` | Web design, development & deployment studio — portfolio and project brief |
+| Auvier Technologies | `/technologies/` | Websites, apps, custom software (WhatsApp automation, CRM) & trading software — services, portfolio and project brief |
 | Auvier Clothing | `/clothing/` | Premium everyday wear — Collection 01 preview and early-access list |
 
 Built with Vite (multi-page), React 19, TypeScript and [Motion](https://motion.dev) for animation.

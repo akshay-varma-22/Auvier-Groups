@@ -19,8 +19,8 @@ export const companies: Record<
   technologies: {
     name: "Auvier Technologies",
     label: "Technologies",
-    sector: "Web design, development & deployment",
-    tagline: "Websites designed, developed and deployed — by one team.",
+    sector: "Websites, apps, custom software & trading tools",
+    tagline: "Websites, apps and software — designed, built and launched by one team.",
     status: "Taking new projects",
   },
   clothing: {

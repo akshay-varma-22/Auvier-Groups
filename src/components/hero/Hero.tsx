@@ -4,13 +4,16 @@ import { hero } from "../../content";
 import { EASE_OUT, useIntroReady } from "../../lib/intro";
 import { REDUCED_MOTION, useMedia } from "../../lib/useMedia";
 import { Button } from "../ui/Button";
-import { BuildPreview } from "./BuildPreview";
+import { ServicePreview } from "./ServicePreview";
 import { ShaderCanvas } from "./ShaderCanvas";
 
 const line: Variants = {
   hidden: { y: "105%" },
   show: (i: number) => ({ y: "0%", transition: { duration: 1.2, ease: EASE_OUT, delay: 0.1 + i * 0.1 } }),
 };
+
+/** Seconds each service stays on screen before the hero moves on: longer scenes get longer. */
+const DWELL: Record<string, number> = { web: 5, app: 5.5, software: 7.5, trading: 6.5 };
 
 const fade: Variants = {
   hidden: { opacity: 0, y: 24 },
@@ -61,7 +64,7 @@ export function Hero() {
           </motion.p>
 
           <h1 id="hero-title" className="hero__title">
-            <span className="sr-only">Design. Develop. Deploy.</span>
+            <span className="sr-only">Websites. Apps. Software. Trading.</span>
             {hero.stages.map((s, i) => (
               <span
                 key={s.word}
@@ -83,8 +86,8 @@ export function Hero() {
 
           <motion.div className="hero__actions" variants={fade} custom={0.68}>
             <Button href="#contact">Start a project</Button>
-            <Button href="#work" variant="ghost" icon="down">
-              See our work
+            <Button href="#services" variant="ghost" icon="down">
+              What we build
             </Button>
           </motion.div>
         </motion.div>
@@ -98,13 +101,13 @@ export function Hero() {
           onPointerLeave={() => setPaused(false)}
         >
           <motion.div className="hero__tilt" style={{ rotateX, rotateY }}>
-            <div id="hero-stage" role="tabpanel" aria-label={`${hero.stages[stage].word} stage preview`}>
-              <BuildPreview stage={stage} />
+            <div id="hero-stage" role="tabpanel" aria-label={`${hero.stages[stage].word} preview`}>
+              <ServicePreview service={hero.stages[stage].id} />
             </div>
             <span className="hero__glow" aria-hidden="true" />
           </motion.div>
 
-          <div className={autoplay ? "hero__tabs" : "hero__tabs is-paused"} role="tablist" aria-label="Studio process">
+          <div className={autoplay ? "hero__tabs" : "hero__tabs is-paused"} role="tablist" aria-label="What we build">
             {hero.stages.map((s, i) => (
               <button
                 key={s.word}
@@ -123,6 +126,7 @@ export function Hero() {
                   <span
                     key={stage === i ? `run-${cycle}` : "idle"}
                     className={stage === i ? "hero__tab-fill is-running" : i < stage ? "hero__tab-fill is-done" : "hero__tab-fill"}
+                    style={{ animationDuration: `${DWELL[s.id]}s` }}
                     onAnimationEnd={stage === i ? next : undefined}
                   />
                 </span>

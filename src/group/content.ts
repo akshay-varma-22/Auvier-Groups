@@ -16,7 +16,7 @@ export const navLinks = [
 export const hero = {
   eyebrow: "The parent company",
   title: "Two companies. *One standard of craft.*",
-  lede: "Auvier Groups is the parent company of Auvier Technologies — a web design, development and deployment studio — and Auvier Clothing, a premium everyday-wear label. Different industries, the same obsession with doing things properly.",
+  lede: "Auvier Groups is the parent company of Auvier Technologies — a studio that builds websites, apps and custom software — and Auvier Clothing, a premium everyday-wear label. Different industries, the same obsession with doing things properly.",
 };
 
 const clientCount = projects.filter((p) => p.kind === "client").length;
@@ -33,8 +33,8 @@ export const about = {
 
 export const profiles = {
   technologies: {
-    body: "A web design, development and deployment studio. One team takes every project from first sketch to a fast, accessible website that's live on the internet — and looks after it afterwards.",
-    offers: ["Brand-led web design", "Custom development", "Deployment & hosting", "Care & growth"],
+    body: "A design and engineering studio. One team designs, builds and launches websites, mobile apps, custom software like WhatsApp automation and CRMs, and trading tools — and looks after them afterwards.",
+    offers: ["Websites", "Mobile apps", "WhatsApp automation & CRMs", "Trading software"],
     clients: projects.filter((p) => p.kind === "client").map((p) => p.name),
   },
   clothing: {
@@ -64,5 +64,5 @@ export const principles = [
 
 export const contact = {
   title: "Talk to *Auvier Groups.*",
-  lede: "For partnerships, press or general enquiries, write to the group. For a website project or Auvier Clothing, go straight to the right team.",
+  lede: "For partnerships, press or general enquiries, write to the group. For a website, app or software project, or for Auvier Clothing, go straight to the right team.",
 };

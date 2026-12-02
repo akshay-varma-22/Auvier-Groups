@@ -15,7 +15,7 @@ export function Footer() {
           <div className="footer__brand">
             <Mark size={40} />
             <p>
-              {site.name} designs, develops and deploys websites people remember — part of {group.name}.
+              {site.name} designs, builds and launches websites, apps, custom software and trading tools — part of {group.name}.
             </p>
           </div>
           <nav className="footer__nav" aria-label="Footer">

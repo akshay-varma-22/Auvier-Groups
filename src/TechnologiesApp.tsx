@@ -77,8 +77,8 @@ export default function TechnologiesApp() {
           <Hero />
           <Marquee />
           <Statement />
-          <Work />
           <Services />
+          <Work />
           <Process />
           <Ship />
           <Principles />

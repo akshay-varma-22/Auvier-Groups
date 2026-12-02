@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { contact, site } from "../../content";
 import { EASE_OUT } from "../../lib/intro";
 import { composeMail } from "../../lib/mail";
 import { Button } from "../ui/Button";
 import { Eyebrow } from "../ui/Eyebrow";
 import { SplitText } from "../ui/SplitText";
+import { NEED_EVENT } from "./Services";
 
 /** "delivered": the brief reached the team. "mail": delivery failed, so it was opened in the visitor's email app. */
 type Sent = false | "delivered" | "mail";
@@ -22,6 +23,16 @@ export function Contact() {
   const [sent, setSent] = useState<Sent>(false);
   const [sending, setSending] = useState(false);
   const shownAt = useRef(Date.now());
+
+  // a service card's button ticks its option here on the way down
+  useEffect(() => {
+    const pick = (e: Event) => {
+      const need = (e as CustomEvent<string>).detail;
+      if (contact.needs.includes(need)) setNeeds((cur) => (cur.includes(need) ? cur : [...cur, need]));
+    };
+    window.addEventListener(NEED_EVENT, pick);
+    return () => window.removeEventListener(NEED_EVENT, pick);
+  }, []);
 
   const toggleNeed = (n: string) => setNeeds((cur) => (cur.includes(n) ? cur.filter((x) => x !== n) : [...cur, n]));
 

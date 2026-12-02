@@ -18,36 +18,43 @@ export const site = {
 };
 
 export const navLinks = [
-  { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
+  { label: "Work", href: "#work" },
   { label: "Process", href: "#process" },
   { label: "FAQ", href: "#faq" },
 ];
 
+/** The four things we build. The hero cycles through them; the Services section expands on each. */
+export type ServiceId = "web" | "app" | "software" | "trading";
+
 export const hero = {
-  eyebrow: "Web design & development studio",
+  eyebrow: "Design & engineering studio",
   stages: [
-    { word: "Design", note: "Sketch to interface" },
-    { word: "Develop", note: "Interface to code" },
-    { word: "Deploy", note: "Code to live" },
-  ],
-  lede: "Auvier Technologies takes your idea from first sketch to a fast, beautiful website that's live on the internet — one team, start to finish.",
+    { id: "web", word: "Websites", note: "Design to launch" },
+    { id: "app", word: "Apps", note: "iOS, Android & web" },
+    { id: "software", word: "Software", note: "WhatsApp & CRM" },
+    { id: "trading", word: "Trading", note: "Bots & backtests" },
+  ] satisfies { id: ServiceId; word: string; note: string }[],
+  lede: "We design, build and launch the technology your business runs on — websites, mobile apps, WhatsApp automation and CRMs, and trading software.",
   availability: "Now booking new projects",
 };
 
 export const marquee = [
   "Brand websites",
-  "Landing pages",
   "E-commerce",
-  "Web apps",
-  "Redesigns",
-  "Motion & interaction",
-  "SEO & performance",
+  "iOS & Android apps",
+  "WhatsApp automation",
+  "CRM systems",
+  "Booking & billing",
+  "Dashboards",
+  "Trading bots",
+  "Backtesting",
+  "API integrations",
   "Hosting & care",
 ];
 
 export const statement =
-  "Most websites are a template with a logo on top. We *design* every screen around how your customers think, *build* it in clean, modern code, and *launch* it on infrastructure that doesn't blink.";
+  "Off-the-shelf tools make you work their way. We *design* websites, apps and software around how your business actually runs, *build* them in clean, modern code, and *launch* them on infrastructure that doesn't blink.";
 
 export type MockupKind = "maren" | "kiln" | "quill" | "pulse";
 
@@ -105,26 +112,6 @@ export const projects: Project[] = [
       "Warm photographic layouts and a classic serif voice, arched service cards, a filterable project gallery, and quotation and WhatsApp calls-to-action always within reach.",
     built: ["Filterable featured-work gallery", "Six-service overview", "Quotation & WhatsApp enquiry paths", "Process and contact sections"],
     stack: ["React", "Vite", "Netlify"],
-  },
-  {
-    id: "rare-art",
-    kind: "client",
-    name: "The Rare Art",
-    sector: "Curated art & collectibles house, Banjara Hills",
-    type: "Brand experience · 3D",
-    summary:
-      "An immersive, gallery-like site for a house of sculpture, timepieces and collectible design — with an interactive 3D viewing room.",
-    tags: ["Storytelling", "3D / WebGL", "Art direction"],
-    panel: "oklch(0.8 0.008 90)",
-    panelInk: "oklch(0.2 0.005 90)",
-    url: "https://rare-art.vercel.app/first-sample",
-    shots: shotsFor("rare-art"),
-    challenge:
-      "Introduce a new destination for rare objects, by Select Homes, with the quiet polish of a private gallery — and invite collectors to enquire or visit.",
-    approach:
-      "The story unfolds in six chapters: a single-line amphora motif, a scrolling collection, and a 3D viewing room where visitors turn a piece and try finishes before they enquire.",
-    built: ["Chaptered scroll narrative", "Interactive 3D viewing room", "Six-chapter collection", "Private enquiry & showroom visit"],
-    stack: ["React", "Vite", "three.js", "Vercel"],
   },
   {
     id: "artonym",
@@ -244,30 +231,61 @@ export const projects: Project[] = [
   },
 ];
 
-export const services = [
+export type Service = {
+  id: ServiceId;
+  title: string;
+  line: string;
+  body: string;
+  items: string[];
+  stack: string[];
+  /** The matching option in the brief form, preselected by the card's button */
+  need: string;
+  cta: string;
+  /** Shown in small print under the card */
+  note?: string;
+};
+
+export const services: Service[] = [
   {
-    title: "Web Design",
-    line: "Interfaces with a point of view.",
-    body: "Strategy-led UX and visual design shaped around your brand and your customers — not a theme with your logo dropped in.",
-    items: ["UX strategy & sitemaps", "Wireframes", "UI & visual design", "Design systems", "Clickable prototypes"],
+    id: "web",
+    title: "Websites",
+    line: "Fast, beautiful, built to convert.",
+    body: "Brand sites, landing pages and online stores — designed around your customers, hand-built in modern code and launched on fast global hosting.",
+    items: ["Brand & company websites", "Landing pages", "E-commerce stores", "Web apps & portals", "SEO & performance", "Hosting & care plans"],
+    stack: ["React", "Next.js", "Shopify", "Vercel"],
+    need: "Website",
+    cta: "Plan a website",
   },
   {
-    title: "Web Development",
-    line: "Hand-built. Never templated.",
-    body: "Fast, accessible, responsive builds in modern frameworks, with the motion and interaction that make a site feel alive.",
-    items: ["React & Next.js", "CMS integration", "E-commerce", "Animation & interaction", "APIs & integrations"],
+    id: "app",
+    title: "Mobile apps",
+    line: "Apps people keep on their home screen.",
+    body: "iOS and Android apps from one codebase — with sign-in, payments, push notifications and an admin panel your team can run. We handle the App Store and Play Store launch too.",
+    items: ["iOS & Android apps", "Cross-platform builds", "Progressive web apps", "Payments & subscriptions", "Push notifications", "Admin panels & APIs"],
+    stack: ["React Native", "Expo", "Node.js", "Supabase"],
+    need: "Mobile app",
+    cta: "Plan an app",
   },
   {
-    title: "Deployment & Hosting",
-    line: "Live, fast — and it stays that way.",
-    body: "We launch on modern edge infrastructure with automated deploys, so updates ship in minutes and your site stays quick worldwide.",
-    items: ["Domains, DNS & SSL", "CI/CD pipelines", "Edge hosting", "Analytics setup", "Uptime monitoring"],
+    id: "software",
+    title: "Custom software",
+    line: "Your workflow, automated.",
+    body: "Tools built around how your business really works: WhatsApp that replies, books and follows up on its own, a CRM that never loses a lead, and dashboards that replace spreadsheet chaos.",
+    items: ["WhatsApp automation & chatbots", "CRM & lead management", "Booking & order systems", "Billing, inventory & invoicing", "Dashboards & reports", "AI assistants & integrations"],
+    stack: ["WhatsApp Business API", "Node.js", "PostgreSQL", "Webhooks"],
+    need: "CRM / custom software",
+    cta: "Automate my business",
   },
   {
-    title: "Care & Growth",
-    line: "Launch is day one.",
-    body: "Ongoing updates, SEO and performance work so your website keeps earning its keep long after it goes live.",
-    items: ["Maintenance plans", "Technical SEO", "Performance tuning", "Content updates", "Conversion improvements"],
+    id: "trading",
+    title: "Trading software",
+    line: "Your strategy, coded with discipline.",
+    body: "Trading tools built to your rules: strategy bots that place orders through your broker's official APIs, backtests on historical data, live alerts and risk dashboards — proven on paper before a single real order.",
+    items: ["Strategy automation & algo bots", "Backtesting engines", "Broker API integration", "Signals, scanners & alerts", "Risk & P&L dashboards", "Paper-trading mode"],
+    stack: ["Python", "pandas", "WebSockets", "Broker APIs"],
+    need: "Trading software",
+    cta: "Plan a trading tool",
+    note: "We build software to your specification. We don't give investment advice, recommend trades or manage money — and no software can guarantee profits.",
   },
 ];
 
@@ -275,52 +293,52 @@ export const process = [
   {
     title: "Discover",
     when: "Week 1",
-    body: "We dig into your business, your audience and what the website has to achieve — then turn it into a clear plan, sitemap and scope.",
-    points: ["Goals & audience workshop", "Content & competitor audit", "Sitemap and fixed quote"],
+    body: "We dig into your business, your users and what the product has to achieve — then turn it into a clear plan, scope and fixed quote.",
+    points: ["Goals & workflow workshop", "Requirements & user flows", "Scope and fixed quote"],
   },
   {
     title: "Design",
     when: "Weeks 2–3",
-    body: "Wireframes first, then full visual design. You see real screens early, give feedback in context, and approve before a line of code.",
-    points: ["Wireframes & user flows", "High-fidelity UI", "Interactive prototype"],
+    body: "Wireframes first, then full visual design for every screen. You click through a real prototype and approve it before a line of code.",
+    points: ["Wireframes & user flows", "High-fidelity UI", "Clickable prototype"],
   },
   {
-    title: "Develop",
-    when: "Weeks 3–6",
-    body: "We hand-build every component, wire up your CMS and integrations, and test on real phones, tablets and browsers.",
-    points: ["Responsive build", "CMS & integrations", "Accessibility & speed checks"],
+    title: "Build",
+    when: "In sprints",
+    body: "We build in short sprints with a demo at the end of each, wire up integrations like WhatsApp, payments and broker APIs, and test on real devices.",
+    points: ["Regular demos", "Integrations & APIs", "Testing on real devices"],
   },
   {
-    title: "Deploy",
-    when: "Launch week",
-    body: "We connect your domain, launch on fast global hosting, set up analytics, and hand over everything — with care plans if you want us to stay on.",
-    points: ["Launch & DNS", "Analytics & monitoring", "Handover & training"],
+    title: "Launch",
+    when: "Go-live",
+    body: "We launch on fast, secure infrastructure — domains, servers, app stores — then hand over everything, with care plans if you want us to stay on.",
+    points: ["Launch & store release", "Monitoring & alerts", "Handover & training"],
   },
 ];
 
 export const shipLog = [
-  { label: "Design tokens synced", detail: "colour · type · space" },
-  { label: "Components compiled", detail: "hero · nav · forms" },
-  { label: "Images optimised", detail: "AVIF · WebP · lazy" },
-  { label: "Accessibility audit", detail: "WCAG 2.2 AA" },
-  { label: "SEO & social metadata", detail: "sitemap · OG · schema" },
-  { label: "Deployed to the edge", detail: "SSL · CDN · cache" },
+  { label: "Designs signed off", detail: "web · iOS · Android" },
+  { label: "Builds compiled", detail: "site · app · server" },
+  { label: "Tests passed", detail: "unit · e2e · load" },
+  { label: "Security review", detail: "auth · keys · roles" },
+  { label: "Integrations connected", detail: "WhatsApp · CRM · pay" },
+  { label: "Released", detail: "edge · stores · cloud" },
 ];
 
 export const principles = [
   {
     title: "Custom, never templated",
-    body: "Every layout is designed for your brand and your customers. No themes, no page builders, no lookalikes.",
+    body: "Everything is designed for your business and your users. No themes, no page builders, no lookalike software.",
     visual: "custom",
   },
   {
     title: "Fast by default",
-    body: "Lean code, optimised images and modern hosting, so pages load quickly on any connection.",
+    body: "Lean code, optimised assets and modern infrastructure, so pages, apps and dashboards respond quickly on any connection.",
     visual: "fast",
   },
   {
     title: "Built for everyone",
-    body: "Accessible, responsive and tested on real devices — your site works for every visitor, on every screen.",
+    body: "Accessible, responsive and tested on real devices — what we build works for every user, on every screen.",
     visual: "access",
   },
   {
@@ -332,34 +350,42 @@ export const principles = [
 
 export const faqs = [
   {
-    q: "How long does a website take?",
-    a: "Most brand websites take around four to eight weeks from kickoff to launch. Larger builds like e-commerce or web apps take longer — you'll get a clear timeline before we start.",
+    q: "What can Auvier Technologies build for me?",
+    a: "Websites, mobile apps, custom business software — WhatsApp automation, CRMs, booking, billing and dashboards — and trading software. One team designs, builds and launches it, so nothing gets lost passing work between agencies.",
   },
   {
-    q: "How much does a website cost?",
-    a: "Every project is scoped to your goals, so we don't sell one-size packages. Tell us what you need and we'll come back with a clear, fixed quote — no hourly surprises.",
+    q: "How long does a project take?",
+    a: "A brand website usually takes four to eight weeks. Apps and custom software are planned in phases: a first working version often lands in six to twelve weeks, and we keep improving it from there. You'll get a clear timeline before we start.",
   },
   {
-    q: "Do you only design, or do you build it too?",
-    a: "Both — and we deploy it. One team handles design, development and launch, so nothing gets lost passing work between agencies.",
+    q: "How much does it cost?",
+    a: "Every project is scoped to your goals, so we don't sell one-size packages. Tell us what you need and we'll come back with a clear, fixed quote for the first phase — no hourly surprises.",
   },
   {
-    q: "Can I update the website myself?",
-    a: "Yes. Where you need it we connect a friendly CMS, and we walk your team through it at handover so editing text, images and pages is easy.",
+    q: "Can you automate our WhatsApp?",
+    a: "Yes. We build on the official WhatsApp Business Platform, so your number can send confirmations and reminders, answer common questions, take bookings or orders, and pass every new lead straight into your CRM — with a person able to step in at any time.",
   },
   {
-    q: "Who owns the website and the code?",
+    q: "Will it work with the tools we already use?",
+    a: "Usually, yes. We connect to what you already run — payment gateways, Google Sheets, accounting tools, email and existing CRMs — or build you a custom system when off-the-shelf software no longer fits.",
+  },
+  {
+    q: "Do you build trading bots? Do you give tips?",
+    a: "We build trading software to your rules — strategy automation, backtesting, alerts and dashboards — connected through your broker's official APIs and tested on paper first. We're developers, not advisers: we don't recommend trades, manage money or promise returns, and you stay in control of your strategy and account.",
+  },
+  {
+    q: "Who owns the code?",
     a: "You do. Once the project is paid for, the code, design files and accounts are yours — no lock-in.",
   },
   {
     q: "Do you help after launch?",
-    a: "Absolutely. We offer care plans covering hosting, updates, backups, performance and SEO — or we hand everything over cleanly to your team.",
+    a: "Absolutely. Care plans cover hosting, updates, backups, monitoring, app-store releases and new features — or we hand everything over cleanly to your team.",
   },
 ];
 
 export const contact = {
   heading: "Let's build something *unforgettable.*",
-  lede: "Tell us a little about your project. We reply to every enquiry, usually within one working day.",
-  needs: ["New website", "Redesign", "E-commerce", "Web app", "Hosting & care", "Not sure yet"],
+  lede: "Tell us a little about your project — a website, an app, an automation or a trading tool. We reply to every enquiry, usually within one working day.",
+  needs: ["Website", "Mobile app", "WhatsApp automation", "CRM / custom software", "Trading software", "Not sure yet"],
   timelines: ["As soon as possible", "1–2 months", "3+ months", "Flexible"],
 };

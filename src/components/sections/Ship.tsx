@@ -38,21 +38,21 @@ export function Ship() {
           <Eyebrow index="05">Launch</Eyebrow>
           <SplitText as="h2" id="ship-title" className="ship__title" text="Launch day, *minus the drama.*" />
           <p className="ship__text">
-            Deployment isn't an afterthought we pass to someone else. We set up hosting, domains, SSL, analytics and
-            automated deploys — so your site goes live smoothly, and every future update ships in minutes.
+            Shipping isn't an afterthought we pass to someone else. We set up servers, domains, app-store releases,
+            monitoring and automated deploys — so your product goes live smoothly, and every update ships in minutes.
           </p>
           <ul className="ship__checks">
-            <li>Global CDN hosting</li>
-            <li>Automatic SSL &amp; backups</li>
-            <li>Preview links for every change</li>
-            <li>Analytics &amp; uptime alerts</li>
+            <li>Cloud hosting &amp; global CDN</li>
+            <li>App Store &amp; Play Store releases</li>
+            <li>Automated tests &amp; previews</li>
+            <li>Backups, monitoring &amp; alerts</li>
           </ul>
           <Button variant="ghost" icon="none" onClick={() => setRun((r) => r + 1)} disabled={!done}>
             {done ? "Run it again" : "Deploying…"}
           </Button>
         </div>
 
-        <div ref={ref} className="terminal" role="img" aria-label="Animated deploy log: build checks pass and the site goes live.">
+        <div ref={ref} className="terminal" role="img" aria-label="Animated release log: build checks pass and the product goes live.">
           <div className="terminal__bar" aria-hidden="true">
             <span className="frame__dots">
               <i />

@@ -12,7 +12,7 @@ export function Statement() {
         <div className="statement__meta">
           <div>
             <span className="statement__k">What we do</span>
-            <span className="statement__v">Design, development &amp; deployment</span>
+            <span className="statement__v">Websites, apps, custom software &amp; trading tools</span>
           </div>
           <div>
             <span className="statement__k">Who it's for</span>

@@ -28,7 +28,7 @@ export function Work() {
     <section id="work" className="section section--sheet theme-paper work" aria-labelledby="work-title">
       <div className="container">
         <header className="work__head">
-          <Eyebrow index="02">Selected work</Eyebrow>
+          <Eyebrow index="03">Selected work</Eyebrow>
           <SplitText as="h2" id="work-title" className="work__title" text="Live sites, *real clients.*" />
           <p className="work__note">
             Websites we've designed, built and launched for clients — followed by concept builds from our lab.

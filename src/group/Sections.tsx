@@ -2,7 +2,7 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { companies, group } from "../brand";
 import { Garment } from "../clothing/Garments";
-import { BuildPreview } from "../components/hero/BuildPreview";
+import { SERVICE_ORDER, ServicePreview } from "../components/hero/ServicePreview";
 import { Arrow, Button } from "../components/ui/Button";
 import { Eyebrow } from "../components/ui/Eyebrow";
 import { Mark, type MarkDot } from "../components/ui/Logo";
@@ -30,9 +30,9 @@ function CompanyLockup({ dot, label, size = 30 }: { dot: MarkDot; label: string;
   );
 }
 
-/** Live preview that cycles through the studio's three stages. */
+/** Live preview that cycles through the four things Auvier Technologies builds. */
 function CyclingPreview() {
-  const [stage, setStage] = useState(2);
+  const [stage, setStage] = useState(0);
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   // only cycles while it's on screen, so it never re-renders while you scroll elsewhere
@@ -49,8 +49,8 @@ function CyclingPreview() {
     doors?.addEventListener("pointerenter", hold);
     doors?.addEventListener("pointerleave", release);
     const t = window.setInterval(() => {
-      if (!held) setStage((s) => (s + 1) % 3);
-    }, 3600);
+      if (!held) setStage((s) => (s + 1) % SERVICE_ORDER.length);
+    }, 5200);
     return () => {
       window.clearInterval(t);
       doors?.removeEventListener("pointerenter", hold);
@@ -59,7 +59,7 @@ function CyclingPreview() {
   }, [reduced, inView]);
   return (
     <div ref={ref} className="cycling-preview">
-      <BuildPreview stage={stage} />
+      <ServicePreview service={SERVICE_ORDER[stage]} />
     </div>
   );
 }
@@ -303,7 +303,7 @@ export function Contact() {
             {...rise}
             transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.08 }}
           >
-            <span className="g-card__k">Need a website?</span>
+            <span className="g-card__k">Need a website, app or software?</span>
             <span className="g-card__title">Start a project with {companies.technologies.name}</span>
             <span className="g-card__cta">
               Go to the project brief <Arrow />
