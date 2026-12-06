@@ -97,10 +97,17 @@ When product photography is ready, replace `<Garment>` with an `<img>`.
 
 ## Forms
 
-There's no backend yet. The Technologies project brief and the Clothing waitlist both open the
-visitor's email app with everything filled in, addressed to hello@auviergroups.com
-(`src/lib/mail.ts`). To receive submissions directly, point them at a form service (Formspree,
-Netlify Forms, etc.).
+- **Technologies project brief** (`src/components/sections/Contact.tsx`) posts to `/api/lead`
+  (`api/lead.js`, a Vercel Function). It delivers the enquiry to the team's Telegram and to the
+  Auvier CRM, where it becomes a new lead (source "Website enquiry form", status "New"). Set these
+  environment variables on the Vercel project (each destination is optional):
+  - `TELEGRAM_BOT_TOKEN`, `TELEGRAM_OWNER_CHAT_ID`
+  - `CRM_INGEST_URL` (e.g. `https://crm.auviergroups.com/api/ingest/enquiry`), `CRM_INGEST_SECRET`
+    (the same value as in the CRM project)
+
+  If no destination accepts the enquiry, the form opens the visitor's email app instead.
+- **Clothing waitlist** forms open the visitor's email app with everything filled in, addressed to
+  hello@auviergroups.com (`src/lib/mail.ts`).
 
 ## Deploy
 
